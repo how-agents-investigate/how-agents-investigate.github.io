@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Agents Investigate | ICLR 2027 Workshop</title>
+  <meta name="description" content="ICLR 2027 Workshop on evaluating how LLM agents investigate: active information acquisition, evidential grounding, reasoning under deception, and saturation-resistant evaluation.">
+  <meta name="keywords" content="ICLR 2027, workshop, agent evaluation, LLM agents, evidential grounding, deception, benchmark design, MysteryArena">
+  <meta property="og:title" content="How Agents Investigate: ICLR 2027 Workshop">
+  <meta property="og:description" content="Evaluating Inquiry, Evidence, and Reasoning under Deception.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- DRAFT: delete this line before announcing the site publicly. -->
+  <div class="draft-banner">DRAFT · not for distribution</div>
+
+  <!-- ======= Header ======= -->
+  <header id="header">
+    <div class="container">
+      <a href="#hero" class="logo" aria-label="How Agents Investigate, home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="none" stroke="#fff" stroke-width="3"/><line x1="20" y1="20" x2="29" y2="29" stroke="#f82249" stroke-width="4" stroke-linecap="round"/><circle cx="13" cy="13" r="3" fill="#f82249"/></svg>
+        <span>HAI<em>@</em>ICLR</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <ul class="nav-menu">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#dates">Dates</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#topics">Topics</a></li>
+        <li><a href="#cfp">Call for Papers</a></li>
+        <li><a href="#shared-task">Shared Task</a></li>
+        <li><a href="#accepted-papers">Accepted Papers</a></li>
+        <li><a href="#speakers">Speakers</a></li>
+        <li><a href="#organizers">Organizers</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ======= Hero ======= -->
+  <section id="hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <div class="hero-kicker">ICLR 2027 Workshop</div>
+      <h1>How Agents <span>Investigate</span></h1>
+      <p class="hero-sub">Evaluating Inquiry, Evidence, and Reasoning under Deception</p>
+      <div class="hero-meta">
+        <span><span class="i">◆</span>ICLR 2027</span>
+        <span><span class="i">◆</span>April 29 or 30, 2027 (date TBA)</span>
+        <span><span class="i">◆</span>San Francisco, USA</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#cfp">Call for Papers</a>
+        <!-- TODO: replace href with the OpenReview venue URL once it exists, and remove "disabled". -->
+        <a class="btn btn-ghost disabled" href="#" aria-disabled="true">OpenReview (coming soon)</a>
+        <a class="btn btn-ghost" href="#shared-task">Shared Task</a>
+      </div>
+    </div>
+    <div class="hero-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_and_San_Francisco_skyline_from_Hawk_Hill_at_Blue_Hour_dllu.jpg" target="_blank" rel="noopener">Daniel L. Lu</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></div>
+  </section>
+
+  <main>
+    <!-- ======= About ======= -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>About the Workshop</h2>
+        </div>
+        <div class="prose reveal">
+          <p class="lead">As language models increasingly act as agents in open-ended environments, evaluation must move beyond final-answer accuracy. Whether an agent browses the web, calls tools, or questions other actors, it reaches its conclusion by <strong>investigating</strong>: it decides what information to gather, which sources to trust, when to stop, and how to respond when other actors are uncertain, deceptive, or strategic.</p>
+          <p>Investigation is hardest in social and adversarial settings, where information is hidden or deliberately misleading. Final-answer benchmarks hide the failures that arise in this process: premature conclusions, unsupported guesses, misplaced trust, brittle belief updates, and poor investigation strategies. This workshop brings together researchers around one question: <em>how should we evaluate how agents investigate, when the answer is not the whole story?</em></p>
+          <p>These themes cut across representation learning for planning and decision-making, evaluation methodology, multi-agent systems, interpretability, and benchmark design. Our goal is to define a shared methodology for process-level, robust agentic evaluation, and to connect benchmark designers, RL and planning researchers, multi-agent researchers, and the evaluation and interpretability communities.</p>
+          <p>The full-day, in-person program combines invited talks, a panel, contributed papers across four tracks, and two poster sessions. Alongside the paper tracks, the workshop hosts an optional <a href="#shared-task">shared task</a> built on MysteryArena, a procedurally generated murder-mystery environment in which a detective must gather evidence and justify an accusation while a culprit deceives.</p>
+        </div>
+
+        <div class="axes">
+          <div class="axis reveal">
+            <div class="num">01</div>
+            <h3>Active Information Acquisition</h3>
+            <p>What an agent chooses to inspect, query, or test under a budget, measured separately from whether it later reasons correctly.</p>
+          </div>
+          <div class="axis reveal">
+            <div class="num">02</div>
+            <h3>Evidential Grounding</h3>
+            <p>Rewarding conclusions supported by cited, verifiable evidence rather than plausible guessing.</p>
+          </div>
+          <div class="axis reveal">
+            <div class="num">03</div>
+            <h3>Reasoning under Deception</h3>
+            <p>Robustness to lying interlocutors, red herrings, adversarial misdirection, and hidden state.</p>
+          </div>
+          <div class="axis reveal">
+            <div class="num">04</div>
+            <h3>Saturation-Resistant Evaluation</h3>
+            <p>Procedural generation, difficulty curves, held-out distributions, and adversarial co-evaluation, so benchmarks measure capability curves rather than memorized points.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Important Dates ======= -->
+    <section id="dates" class="alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Important Dates</h2>
+          <p>All deadlines are 11:59 pm Anywhere on Earth (AoE). Dates are tentative until the call for papers is announced.</p>
+        </div>
+        <ul class="dates reveal">
+          <li><span class="d">December 18, 2026</span><span>Call for papers released</span></li>
+          <li><span class="d">December 23, 2026</span><span>Shared-task development set released</span></li>
+          <li><span class="d">January 4, 2027</span><span>OpenReview submissions open</span></li>
+          <li class="key"><span class="d">January 30, 2027</span><span><strong>Paper submission deadline</strong></span></li>
+          <li class="key"><span class="d">February 26, 2027</span><span><strong>Author notification</strong></span></li>
+          <li><span class="d">March 12, 2027</span><span>Camera-ready and poster deadline</span></li>
+          <li class="key"><span class="d">April 29 or 30, 2027</span><span><strong>Workshop day</strong> at ICLR 2027, San Francisco (exact date TBA)</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======= Schedule ======= -->
+    <section id="schedule">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Schedule</h2>
+          <p>Tentative full-day program. Speaker assignments and talk titles will be announced closer to the workshop.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="schedule-table">
+            <thead>
+              <tr><th>Time (PT)</th><th>Session</th><th>Details</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="time">08:50 – 09:00</td><td><strong>Opening Remarks</strong></td><td>Workshop framing</td></tr>
+              <tr><td class="time">09:00 – 09:30</td><td><strong>Invited Talk 1</strong></td><td>TBA, including Q&amp;A</td></tr>
+              <tr><td class="time">09:30 – 10:00</td><td><strong>Invited Talk 2</strong></td><td>TBA, including Q&amp;A</td></tr>
+              <tr class="break"><td class="time">10:00 – 10:50</td><td>Poster Session 1 &amp; Coffee</td><td>Including tiny/short papers</td></tr>
+              <tr><td class="time">10:50 – 11:20</td><td><strong>Invited Talk 3</strong></td><td>TBA, including Q&amp;A</td></tr>
+              <tr><td class="time">11:20 – 12:05</td><td><strong>Contributed Orals I</strong></td><td>3 talks, 15 minutes each</td></tr>
+              <tr class="break"><td class="time">12:05 – 13:20</td><td>Lunch</td><td>Informal birds-of-a-feather discussions</td></tr>
+              <tr><td class="time">13:20 – 13:50</td><td><strong>Invited Talk 4</strong></td><td>TBA, including Q&amp;A</td></tr>
+              <tr><td class="time">13:50 – 14:20</td><td><strong>Invited Talk 5</strong></td><td>TBA, including Q&amp;A</td></tr>
+              <tr><td class="time">14:20 – 15:05</td><td><strong>Contributed Orals II</strong></td><td>3 talks, 15 minutes each</td></tr>
+              <tr><td class="time">15:05 – 15:35</td><td><strong>Invited Talk 6</strong></td><td>TBA, including Q&amp;A</td></tr>
+              <tr class="break"><td class="time">15:35 – 16:30</td><td>Poster Session 2 &amp; Coffee</td><td>With the shared-task showcase</td></tr>
+              <tr><td class="time">16:30 – 17:25</td><td><strong>Panel Discussion</strong></td><td>“What Should an Agentic-Reasoning Benchmark Measure?”</td></tr>
+              <tr><td class="time">17:25 – 17:45</td><td><strong>Closing</strong></td><td>Best paper recognition, shared-task summary, and discussion</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Panel questions will be collected in advance from accepted-paper authors and attendees, including those who cannot attend in person.</p>
+      </div>
+    </section>
+
+    <!-- ======= Topics ======= -->
+    <section id="topics" class="alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Topics</h2>
+          <p>We welcome submissions on topics including, but not limited to, the following four axes and the cross-cutting methodology that unites them.</p>
+        </div>
+        <div class="topics">
+          <div class="topic reveal">
+            <h3><span class="n">1</span>Active Information Acquisition</h3>
+            <p>Evaluating what an agent chooses to inspect, query, or test, separately from whether its final answer is correct.</p>
+            <ul>
+              <li><b>Value-of-information measurement:</b> How can we score the informativeness of an agent's queries under a budget without an intractable optimal oracle, in a way the agent cannot game through its own uncertainty estimates?</li>
+              <li><b>Exploration vs. confirmation:</b> How do we distinguish genuine, hypothesis-discriminating exploration from confirmation-seeking that merely gathers support for an early guess, directly from the query trace?</li>
+              <li><b>Stopping behavior:</b> What metrics capture whether an agent stops investigating at the right time, neither over- nor under-investigating?</li>
+            </ul>
+          </div>
+          <div class="topic reveal">
+            <h3><span class="n">2</span>Evidential Grounding &amp; Verifiable Justification</h3>
+            <p>Rewarding agents that support a conclusion with cited, checkable evidence rather than a plausible guess.</p>
+            <ul>
+              <li><b>Knowing vs. justifying:</b> How can we measure the “guess gap” (the accuracy an agent loses when required to ground its answer) and credit justification rather than lucky recall?</li>
+              <li><b>Incentive-compatible scoring:</b> When is evidence scoring incentive-compatible, so that the best strategy is to cite exactly the evidence one actually used, with no citation laundering or padding?</li>
+              <li><b>Open-domain grounding:</b> When the full set of relevant evidence is unknown, how do we check that each cited source supports the specific claim it is cited for, and that several sources jointly justify a multi-hop conclusion?</li>
+            </ul>
+          </div>
+          <div class="topic reveal">
+            <h3><span class="n">3</span>Reasoning under Deception &amp; Partial Observability</h3>
+            <p>Evaluating robustness to lying interlocutors, red herrings, adversarial misdirection, and hidden state.</p>
+            <ul>
+              <li><b>Solvability-preserving adversaries:</b> How can we construct adversaries that are genuinely strong yet provably leave a recoverable solution, so deception scores reflect capability rather than impossible tasks?</li>
+              <li><b>Detection vs. robust decision-making:</b> How do we separate detecting unreliable sources from still deciding well under deception, and prevent agents that merely abstain from appearing robust?</li>
+              <li><b>Theory of mind &amp; calibrated skepticism:</b> How should we reward appropriate source down-weighting without collapsing into refusing to conclude anything?</li>
+            </ul>
+          </div>
+          <div class="topic reveal">
+            <h3><span class="n">4</span>Saturation-Resistant &amp; Contamination-Aware Evaluation</h3>
+            <p>Designing benchmarks that measure a capability curve rather than a memorizable point.</p>
+            <ul>
+              <li><b>Procedural generation:</b> How do we certify that a generator produces a stationary difficulty distribution, and summarize a capability curve into a comparable scalar without re-introducing saturation?</li>
+              <li><b>Contamination resistance:</b> What protocols (held-out generators, private test servers, rotation schedules, near-duplicate screening) keep a benchmark informative after release?</li>
+              <li><b>Honest adversarial co-evaluation:</b> How can agents that generate hard-but-solvable instances be kept honest, and how should difficulty be reported rather than hidden inside an aggregate score?</li>
+            </ul>
+          </div>
+          <div class="topic wide reveal">
+            <h3><span class="n">5</span>Process-Level, Adversarial &amp; Multi-Agent Evaluation Methodology</h3>
+            <p>Cross-cutting methods, shared benchmarks, and standardized reporting that tie the four axes together.</p>
+            <ul>
+              <li><b>Standardized reporting:</b> What minimal set of required outputs (budget sweeps, grounding ablations, adversary-strength sweeps, capability curves, paired-seed confidence intervals) should the community adopt so interactive-evaluation results become comparable across papers?</li>
+              <li><b>Trustworthy metrics:</b> How do we validate evaluator-side models (belief models, entailment checkers) and guard process metrics against Goodharting, given that all scores are computed from released logs?</li>
+              <li><b>Portability &amp; multi-agent settings:</b> How can the same metrics apply across environments (detective/culprit games, web evidence-gathering, scientific discovery, negotiation) and extend to two-sided, self-play, and counterfactual value-added evaluation?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Call for Papers ======= -->
+    <section id="cfp">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Call for Papers</h2>
+          <p>We invite submissions on the evaluation of agents as investigators: what they choose to find out, how they justify their conclusions, and whether their reasoning survives deception.</p>
+        </div>
+        <div class="prose reveal">
+          <h3>Submission Tracks</h3>
+          <div class="tracks">
+            <div class="track"><div class="len">4–8 pages</div><h4>Main Track</h4><p>Full papers using the ICLR workshop style, excluding references and appendix.</p></div>
+            <div class="track"><div class="len">Up to 4 pages</div><h4>Tiny / Short Track</h4><p>Late-breaking ideas, compact negative results, re-analyses, implementation notes, small theoretical results, and perspectives from outside the core ML conference community.</p></div>
+            <div class="track"><div class="len">2–4 pages</div><h4>Demo / Shared-Task Track</h4><p>System or analysis reports: benchmark instruments, leaderboards, replay tools, evaluation protocols, and analyses of shared-task results.</p></div>
+            <div class="track"><div class="len">2–4 pages</div><h4>Position Track</h4><p>Essays arguing for definitions, standards, risks, or methodological changes in agentic-reasoning evaluation.</p></div>
+          </div>
+
+          <h3>Submission Site</h3>
+          <!-- TODO: link the OpenReview venue once it is live. -->
+          <p>Submissions will be handled through OpenReview: <span class="tbd">link coming soon</span>.</p>
+
+          <h3>Review Process</h3>
+          <ul>
+            <li>Reviewing is <strong>double-blind</strong>. Submissions must be anonymized.</li>
+            <li>Each paper receives at least two reviews, with a target of three.</li>
+            <li>Reviewers assess relevance to the workshop theme, novelty, technical quality, clarity, empirical or theoretical grounding, potential to stimulate discussion, and suitability for the chosen track. Tiny/short papers are judged on criteria appropriate to their scope: they should be crisp, useful, and discussion-provoking, not necessarily complete conference-scale studies.</li>
+            <li>Conflicts of interest follow ICLR policy. Organizers do not submit to tracks for which they influence acceptance decisions.</li>
+          </ul>
+
+          <h3>Non-Archival Policy</h3>
+          <p>All tracks are <strong>non-archival</strong>. Authors may post accepted work to arXiv or other repositories, subject to their own obligations. Accepted papers and posters will be hosted on OpenReview and this website. Papers that have already appeared as full papers in major ML conferences are not eligible for oral presentation unless they contribute substantially new analysis, evaluation, or perspective.</p>
+
+          <h3>LLM Usage Policy</h3>
+          <ul>
+            <li>The workshop follows the official ICLR 2027 policies on large language model usage, and all submissions must disclose AI assistance accordingly.</li>
+            <li>AI assistance may be used for editing, coding support, or analysis support only when disclosed and validated by the authors.</li>
+            <li>Tiny/short papers must be primarily human-authored. AI-generated papers are not allowed in that track.</li>
+            <li>AI systems are not used as reviewers or decision makers.</li>
+          </ul>
+
+          <h3>Presentation</h3>
+          <p>Accepted papers are presented as posters, and six papers will be selected for contributed oral talks. Authors who cannot attend in person may present through a co-author or designated proxy, a short prerecorded video, or a poster hosted on this website, subject to ICLR policy.</p>
+
+          <h3>Contact</h3>
+          <!-- TODO: replace with the shared workshop inbox once it is created. -->
+          <p>Questions? Email the organizers at <span class="tbd">workshop email TBA</span>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Shared Task ======= -->
+    <section id="shared-task" class="alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Shared Task</h2>
+          <p>Grounded reasoning under adversarial social conditions. Participation is optional, and the paper tracks are independent of it.</p>
+        </div>
+        <div class="prose reveal">
+          <p>The shared task asks participants to build agents that reach a correct conclusion, support it with verifiable evidence, and remain robust when other actors deceive them. It promotes an evaluation methodology rather than a single environment: socially situated, partially observable, adversarial reasoning, scored with verifiable evidence and replayable process traces.</p>
+
+          <h3>Environments</h3>
+          <div class="st-grid">
+            <div class="st-card">
+              <h4>MysteryArena</h4>
+              <p>The reference environment: a procedurally generated, closed-world murder mystery. A detective gathers evidence and justifies an accusation while a culprit deceives under solvability-preserving constraints. <a href="https://huggingface.co/spaces/Elfsong/Mystery_Arena" target="_blank" rel="noopener">Public preview ↗</a></p>
+            </div>
+            <div class="st-card">
+              <h4>Web Evidence Adapter</h4>
+              <p>A proof-of-concept open-domain setting: locate and cite sources under a retrieval budget while misleading pages are planted among the results.</p>
+            </div>
+            <div class="st-card">
+              <h4>Your Environment</h4>
+              <p>Alternative environments and benchmark instruments (negotiation, scientific discovery, multi-agent games) are welcome through the demo/shared-task paper track.</p>
+            </div>
+          </div>
+
+          <h3>Tracks</h3>
+          <ul>
+            <li><strong>Detective-only:</strong> investigate against fixed culprit policies.</li>
+            <li><strong>Culprit-only:</strong> deceive fixed detective policies.</li>
+            <li><strong>Full self-play:</strong> build both sides.</li>
+          </ul>
+
+          <h3>Beyond Final Accuracy</h3>
+          <p>Every leaderboard entry must report accuracy vs. budget, accuracy vs. difficulty, accuracy vs. adversary strength, the guess gap, and grounding precision and recall. In MysteryArena, an accusation earns grounding credit only when the agent cites, and actually examined, evidence that jointly establishes <em>means</em>, <em>opportunity</em>, and a <em>linking item</em> (the evidence triangle). A lucky correct accusation without that support counts as an unjustified guess.</p>
+          <p>Entries are scored per axis with bootstrap confidence intervals over paired, procedurally generated cases, and official scores come from a private test server with held-out seeds. Awards recognize the <strong>best efficient investigator</strong>, the <strong>best grounded reasoner</strong>, the <strong>best deception-robust agent</strong>, and the <strong>most saturation-resistant benchmark instrument</strong>.</p>
+
+          <h3>Fair Play</h3>
+          <ul>
+            <li>Entries from organizers or members of their labs are labeled “organizer-affiliated” and are not eligible for awards.</li>
+            <li>Organizer-built baselines are frozen before the first round and reported only as reference points.</li>
+            <li>Anyone with access to the private test seeds or hidden generator parameters may not submit entries.</li>
+          </ul>
+
+          <div class="callout">
+            <p><strong>Coming soon:</strong> a starter kit, baseline agents of varying strength, replay examples, and the full specification. The environment, baselines, and scorer will be open-sourced under Apache-2.0, with a technical report on arXiv before submissions open.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Accepted Papers ======= -->
+    <section id="accepted-papers">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Accepted Papers</h2>
+        </div>
+        <div class="callout reveal" style="text-align:center">
+          <p>Accepted papers will be listed here after author notification on <strong>February 26, 2027</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Speakers =======
+         Photos: put a square image at assets/img/speakers/<file>.jpg (any size; ~400x400 is ideal).
+         Until a photo exists, the card shows the person's initials. -->
+    <section id="speakers" class="alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Invited Speakers &amp; Panelists</h2>
+          <p>Our speakers span language-model evaluation, interpretability, socially grounded interaction, and autonomous agents in interactive environments.</p>
+        </div>
+        <div class="people">
+          <div class="person reveal">
+            <div class="avatar" data-initials="DC"><img src="assets/img/speakers/danqi_chen.jpg" alt="Danqi Chen" loading="lazy" onerror="this.remove()"></div>
+            <h3><a href="https://www.cs.princeton.edu/~danqic/" target="_blank" rel="noopener">Danqi Chen</a></h3>
+            <p>Princeton University</p>
+          </div>
+          <div class="person reveal">
+            <div class="avatar" data-initials="SW"><img src="assets/img/speakers/sarah_wiegreffe.jpg" alt="Sarah Wiegreffe" loading="lazy" onerror="this.remove()"></div>
+            <h3><a href="https://scholar.google.com/citations?user=YoR3IugAAAAJ" target="_blank" rel="noopener">Sarah Wiegreffe</a></h3>
+            <p>University of Maryland</p>
+          </div>
+          <div class="person reveal">
+            <div class="avatar" data-initials="YT"><img src="assets/img/speakers/yulia_tsvetkov.jpg" alt="Yulia Tsvetkov" loading="lazy" onerror="this.remove()"></div>
+            <h3><a href="https://scholar.google.com/citations?user=SEDPkrsAAAAJ" target="_blank" rel="noopener">Yulia Tsvetkov</a></h3>
+            <p>University of Washington</p>
+          </div>
+          <div class="person reveal">
+            <div class="avatar" data-initials="BK"><img src="assets/img/speakers/been_kim.jpg" alt="Been Kim" loading="lazy" onerror="this.remove()"></div>
+            <h3><a href="https://scholar.google.com/citations?user=aGXkhcwAAAAJ" target="_blank" rel="noopener">Been Kim</a></h3>
+            <p>Google DeepMind</p>
+          </div>
+          <div class="person reveal">
+            <div class="avatar" data-initials="VR"><img src="assets/img/speakers/verena_rieser.jpg" alt="Verena Rieser" loading="lazy" onerror="this.remove()"></div>
+            <h3><a href="https://scholar.google.com/citations?user=4c2k2LEAAAAJ" target="_blank" rel="noopener">Verena Rieser</a></h3>
+            <p>Google DeepMind</p>
+          </div>
+          <div class="person reveal">
+            <div class="avatar" data-initials="SS"><img src="assets/img/speakers/swabha_swayamdipta.jpg" alt="Swabha Swayamdipta" loading="lazy" onerror="this.remove()"></div>
+            <h3><a href="https://scholar.google.com/citations?user=3uTVQt0AAAAJ" target="_blank" rel="noopener">Swabha Swayamdipta</a></h3>
+            <p>University of Southern California</p>
+          </div>
+          <div class="person reveal">
+            <div class="avatar" data-initials="PA"><img src="assets/img/speakers/prithviraj_ammanabrolu.jpg" alt="Prithviraj Ammanabrolu" loading="lazy" onerror="this.remove()"></div>
+            <h3><a href="https://scholar.google.com/citations?user=2yaiWZ8AAAAJ" target="_blank" rel="noopener">Prithviraj Ammanabrolu</a></h3>
+            <p>UC San Diego</p>
+          </div>
+          <div class="person reveal">
+            <div class="avatar" data-initials="YS"><img src="assets/img/speakers/yu_su.jpg" alt="Yu Su" loading="lazy" onerror="this.remove()"></div>
+            <h3><a href="https://scholar.google.com/citations?user=rIh5OqoAAAAJ" target="_blank" rel="noopener">Yu Su</a></h3>
+            <p>The Ohio State University</p>
+          </div>
+          <div class="person reveal">
+            <div class="avatar" data-initials="DB"><img src="assets/img/speakers/dhruv_batra.jpg" alt="Dhruv Batra" loading="lazy" onerror="this.remove()"></div>
+            <h3><a href="https://scholar.google.com/citations?user=_bs7PqgAAAAJ" target="_blank" rel="noopener">Dhruv Batra</a></h3>
+            <p>Yutori</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Organizers ======= -->
+    <section id="organizers">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Organizers</h2>
+          <p>This workshop is organized by</p>
+        </div>
+        <div class="people small">
+          <div class="person reveal">
+            <div class="avatar" data-initials="TN"><img src="assets/img/organizers/thong_nguyen.jpg" alt="Thong Nguyen" loading="lazy" onerror="this.remove()"></div>
+            <h3><a href="https://nguyentthong.github.io/" target="_blank" rel="noopener">Thong Nguyen</a></h3>
+            <p>National University of Singapore</p>
+          </div>
+          <div class="person reveal">
+            <div class="avatar" data-initials="MD"><img src="assets/img/organizers/mingzhe_du.jpg" alt="Mingzhe Du" loading="lazy" onerror="this.remove()"></div>
+            <h3><a href="https://mingzhe.space/" target="_blank" rel="noopener">Mingzhe Du</a></h3>
+            <p>Nanyang Technological University / TikTok</p>
+          </div>
+          <div class="person reveal">
+            <div class="avatar" data-initials="ZH"><img src="assets/img/organizers/zhiyuan_hu.jpg" alt="Zhiyuan Hu" loading="lazy" onerror="this.remove()"></div>
+            <h3><a href="https://zhiyuanhubj.github.io/" target="_blank" rel="noopener">Zhiyuan Hu</a></h3>
+            <p>Salesforce AI Research / National University of Singapore</p>
+          </div>
+          <div class="person reveal">
+            <div class="avatar" data-initials="AR"><img src="assets/img/organizers/alan_ritter.jpg" alt="Alan Ritter" loading="lazy" onerror="this.remove()"></div>
+            <h3><a href="https://aritter.github.io/" target="_blank" rel="noopener">Alan Ritter</a></h3>
+            <p>Georgia Institute of Technology</p>
+          </div>
+          <div class="person reveal">
+            <div class="avatar" data-initials="AO"><img src="assets/img/organizers/alice_oh.jpg" alt="Alice Oh" loading="lazy" onerror="this.remove()"></div>
+            <h3><a href="https://aliceoh9.github.io/" target="_blank" rel="noopener">Alice Oh</a></h3>
+            <p>KAIST</p>
+          </div>
+          <div class="person reveal">
+            <div class="avatar" data-initials="BA"><img src="assets/img/organizers/bo_an.jpg" alt="Bo An" loading="lazy" onerror="this.remove()"></div>
+            <h3><a href="https://personal.ntu.edu.sg/boan/" target="_blank" rel="noopener">Bo An</a></h3>
+            <p>Nanyang Technological University</p>
+          </div>
+          <div class="person reveal">
+            <div class="avatar" data-initials="IA"><img src="assets/img/organizers/isabelle_augenstein.jpg" alt="Isabelle Augenstein" loading="lazy" onerror="this.remove()"></div>
+            <h3><a href="https://isabelleaugenstein.github.io/" target="_blank" rel="noopener">Isabelle Augenstein</a></h3>
+            <p>University of Copenhagen</p>
+          </div>
+          <div class="person reveal">
+            <div class="avatar" data-initials="PK"><img src="assets/img/organizers/pang_wei_koh.jpg" alt="Pang Wei Koh" loading="lazy" onerror="this.remove()"></div>
+            <h3><a href="https://koh.pw/" target="_blank" rel="noopener">Pang Wei Koh</a></h3>
+            <p>University of Washington</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Program Committee ======= -->
+    <section id="program-committee" class="alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Program Committee</h2>
+          <p>We thank the following researchers for serving on the program committee. The list will grow as recruitment continues.</p>
+        </div>
+        <ul class="pc reveal">
+          <li>Anh Tuan Luu<span>Nanyang Technological University</span></li>
+          <li>Artemis Panagopoulou<span>Salesforce</span></li>
+          <li>Benjamin Liu<span>Stanford University</span></li>
+          <li>Bryan Hooi<span>National University of Singapore</span></li>
+          <li>Cynthia Breazeal<span>Massachusetts Institute of Technology</span></li>
+          <li>Dong Huang<span>National University of Singapore</span></li>
+          <li>Fiona Anting Tan<span>Meta</span></li>
+          <li>Haewon Park<span>Massachusetts Institute of Technology</span></li>
+          <li>Hiroaki Hayashi<span>Salesforce</span></li>
+          <li>Iman Mirzadeh<span>Apple</span></li>
+          <li>Jakub Grudzien Kuba<span>UC Berkeley</span></li>
+          <li>Jean-Francois Ton<span>ByteDance Research</span></li>
+          <li>Jiaying Wu<span>National University of Singapore</span></li>
+          <li>Le Minh Khoi<span>National University of Singapore</span></li>
+          <li>Liangming Pan<span>Peking University</span></li>
+          <li>Lin Xu<span>National University of Singapore</span></li>
+          <li>Longtao Zheng<span>Nanyang Technological University</span></li>
+          <li>Mengyue Yang<span>University of Bristol</span></li>
+          <li>Minrui Xu<span>HKUST (Guangzhou)</span></li>
+          <li>Nguyen Tran Cong Duy<span>VinUniversity</span></li>
+          <li>Ningyu Zhang<span>Zhejiang University</span></li>
+          <li>Oliver Slumbers<span>University College London</span></li>
+          <li>Ponhvoan Srey<span>Nanyang Technological University</span></li>
+          <li>See Kiong Ng<span>National University of Singapore</span></li>
+          <li>Serena Bono<span>Massachusetts Institute of Technology</span></li>
+          <li>Shuofei Qiao<span>Zhejiang University</span></li>
+          <li>Tianyi Wu<span>National University of Singapore</span></li>
+          <li>Tri Cao<span>National University of Singapore</span></li>
+          <li>Vijay Prakash Dwivedi<span>Stanford University</span></li>
+          <li>Vu Duc Anh<span>Nanyang Technological University</span></li>
+          <li>Wang Suyuchen<span>Qwen Team</span></li>
+          <li>Weihao Tan<span>Nanyang Technological University</span></li>
+          <li>Xiaobao Wu<span>Shanghai Jiao Tong University</span></li>
+          <li>Xinshuai Dong<span>Carnegie Mellon University</span></li>
+          <li>Xinyi He<span>TikTok</span></li>
+          <li>Yi Bin<span>Tongji University</span></li>
+          <li>Yubin Kim<span>Massachusetts Institute of Technology</span></li>
+          <li>Yue Feng<span>University of Birmingham</span></li>
+          <li>Zhenghai Xue<span>Nanyang Technological University</span></li>
+          <li>Zhi Chen<span>Singapore Management University</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer">
+    <div class="container">
+      <div class="title">How Agents Investigate: Evaluating Inquiry, Evidence, and Reasoning under Deception</div>
+      <p>ICLR 2027 Workshop · San Francisco</p>
+    </div>
+  </footer>
+
+  <a href="#hero" class="back-to-top" aria-label="Back to top">↑</a>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
