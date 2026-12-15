@@ -14,8 +14,7 @@ assets/img/organizers/   organizer photos (e.g. thong_nguyen.jpg)
 ## Preview locally
 
 ```bash
-cd website
-python3 -m http.server 8000
+python3 -m http.server 8000   # from the repo root
 # open http://localhost:8000
 ```
 
@@ -26,7 +25,7 @@ Drop a square image (about 400×400) named as in `index.html`
 
 ## Before going public
 
-- [ ] Remove the `DRAFT · not for distribution` banner (top of `<body>` in `index.html`)
+- [x] Remove the `DRAFT · not for distribution` banner
 - [ ] Each speaker has confirmed in writing that they can be listed (two-workshop rule)
 - [ ] OpenReview venue URL: hero button and the "Submission Site" paragraph (search for `TODO`)
 - [ ] Shared workshop contact email (search for `TODO`)
@@ -40,7 +39,6 @@ Drop a square image (about 400×400) named as in `index.html`
 2. Create a public repo named exactly `<org>.github.io`.
 3. Push the *contents* of this folder to `main`:
    ```bash
-   cd website
    git init && git add . && git commit -m "Initial workshop website"
    git branch -M main
    git remote add origin git@github.com:<org>/<org>.github.io.git

@@ -30,19 +30,13 @@ body {
 }
 
 h1, h2, h3, h4 { font-family: "Raleway", sans-serif; color: var(--navy); line-height: 1.25; margin: 0 0 .6em; }
-a { color: var(--accent); text-decoration: none; }
+/* Small accent-coloured text on light backgrounds uses --accent-dark: 5.5:1 on white (WCAG AA), vs 3.9:1 for --accent. */
+a { color: var(--accent-dark); text-decoration: none; }
 a:hover { color: var(--accent-dark); text-decoration: underline; }
 p { margin: 0 0 1em; }
 ul { padding-left: 1.3em; }
 li { margin: .25em 0; }
 .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
-
-/* ---------- Draft banner (delete the element in index.html to remove) ---------- */
-.draft-banner {
-  position: fixed; bottom: 16px; left: 16px; z-index: 60;
-  background: #ffd84d; color: #3b2f00; font-size: 13px; font-weight: 700;
-  padding: 6px 12px; border-radius: 6px; box-shadow: var(--shadow);
-}
 
 /* ---------- Header / nav ---------- */
 #header {
@@ -157,7 +151,7 @@ section.alt .callout { background: var(--white); }
   display: grid; grid-template-columns: 230px 1fr; gap: 16px; align-items: center;
   padding: 16px 22px; margin: 0 0 10px; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
 }
-.dates .d { font: 700 17px "Raleway", sans-serif; color: var(--accent); }
+.dates .d { font: 700 17px "Raleway", sans-serif; color: var(--accent-dark); }
 .dates li.key { border-left: 4px solid var(--accent); }
 @media (max-width: 600px) { .dates li { grid-template-columns: 1fr; gap: 2px; } }
 
@@ -170,6 +164,12 @@ section.alt .callout { background: var(--white); }
 .schedule-table tr.break td { background: #fbf3f5; color: var(--muted); font-style: italic; }
 .schedule-table tbody tr:hover td { background: #f1f3fb; }
 .note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 16px; }
+/* Phones: tighter cells so all three columns fit without clipping the last one */
+@media (max-width: 600px) {
+  .schedule-table { font-size: 14px; }
+  .schedule-table th, .schedule-table td { padding: 11px 10px; }
+}
+@media (max-width: 340px) { .schedule-table td.time { white-space: normal; } }
 
 /* Topics */
 .topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -186,7 +186,7 @@ section.alt .callout { background: var(--white); }
 /* CFP tracks */
 .tracks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 20px 0 10px; }
 .track { border: 1px solid var(--rule); border-radius: var(--radius); padding: 20px; background: var(--white); }
-.track .len { font: 700 13px "Raleway", sans-serif; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); }
+.track .len { font: 700 13px "Raleway", sans-serif; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-dark); }
 .track h4 { font-size: 17px; margin: 6px 0 8px; }
 .track p { font-size: 14px; color: var(--muted); margin: 0; }
 @media (max-width: 960px) { .tracks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -205,7 +205,11 @@ section.alt .callout { background: var(--white); }
 .people .person { flex: 0 1 196px; }
 .people.small { max-width: 1000px; margin: 0 auto; gap: 34px 40px; }
 .people.small .person { flex-basis: 210px; }
-@media (max-width: 520px) { .people .person, .people.small .person { flex-basis: calc(50% - 14px); } }
+/* Two per row on phones: the column gap must be 28px for 2 x (50% - 14px) to fit */
+@media (max-width: 520px) {
+  .people.small { gap: 34px 28px; }
+  .people .person, .people.small .person { flex-basis: calc(50% - 14px); }
+}
 .person { text-align: center; }
 .avatar {
   position: relative; width: 100%; aspect-ratio: 1; border-radius: var(--radius); overflow: hidden;
@@ -242,7 +246,8 @@ section.alt .callout { background: var(--white); }
 .back-to-top.show { opacity: 1; visibility: visible; }
 .back-to-top:hover { color: var(--white); text-decoration: none; background: var(--accent-dark); }
 
-/* Scroll reveal */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
-.reveal.visible { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+/* Scroll reveal. Content is only hidden once main.js has run (it adds .js to <html>),
+   so the page stays readable if the script is blocked or fails to load. */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+.js .reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }

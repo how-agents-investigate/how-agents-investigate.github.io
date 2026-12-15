@@ -1,4 +1,7 @@
 (() => {
+  // Enables the scroll-reveal styles; without this class all content stays visible.
+  document.documentElement.classList.add('js');
+
   const header = document.getElementById('header');
   const toggle = document.querySelector('.nav-toggle');
   const links = [...document.querySelectorAll('.nav-menu a')];
@@ -48,7 +51,7 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!canvas || !canvas.getContext) return;
   const ctx = canvas.getContext('2d');
-  let W, H, nodes, raf;
+  let W, H, nodes, raf, visible = true;
   const resize = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = canvas.clientWidth; H = canvas.clientHeight;
@@ -84,8 +87,14 @@
         if (p.y < 0 || p.y > H) p.vy *= -1;
       }
     });
-    if (!reduce) raf = requestAnimationFrame(draw);
+    if (!reduce && visible) raf = requestAnimationFrame(draw);
   };
   resize(); draw();
   window.addEventListener('resize', () => { cancelAnimationFrame(raf); resize(); draw(); });
+  // Stop animating once the hero has scrolled out of view; resume when it comes back.
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    cancelAnimationFrame(raf);
+    if (visible) draw();
+  }).observe(canvas);
 })();
