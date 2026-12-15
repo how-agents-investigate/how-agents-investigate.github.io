@@ -94,6 +94,7 @@
   // Stop animating once the hero has scrolled out of view; resume when it comes back.
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
+    canvas.parentElement.classList.toggle('paused', !visible); // also pauses the photo pan
     cancelAnimationFrame(raf);
     if (visible) draw();
   }).observe(canvas);

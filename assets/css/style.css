@@ -76,18 +76,31 @@ li { margin: .25em 0; }
 /* ---------- Hero ---------- */
 #hero {
   position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-  text-align: center; color: var(--white); overflow: hidden;
-  /* Golden Gate Bridge & San Francisco skyline (ICLR 2027 venue) under a navy overlay.
-     Two files: the full panorama, and for portrait screens only the slice they can ever show
-     (the 24%-wide band starting at 38% x (1 - 24%), which frames identically at the same 38% position). */
-  --hero-photo: url("../img/sf_golden_gate.jpg");
+  text-align: center; color: var(--white); overflow: hidden; background: var(--navy); isolation: isolate;
+}
+/* Golden Gate Bridge & San Francisco skyline (ICLR 2027 venue). The panorama is far wider than any
+   screen, so it drifts slowly from its left end to its right end and back, like a camera pan.
+   It moves by transform (composited on the GPU), not background-position (repainted every frame). */
+.hero-photo {
+  position: absolute; top: 0; left: 0; z-index: -2;
+  height: 100%; width: auto; max-width: none; min-width: 100vw; object-fit: cover;
+  --pan: calc(-100% + 100vw); /* the shift that brings the photo's right end into view */
+  transform: translateX(calc(var(--pan) * .38)); /* resting frame when the animation is off */
+  animation: hero-pan 80s cubic-bezier(.3, .15, .7, .85) infinite alternate;
+  will-change: transform;
+}
+@keyframes hero-pan { from { transform: translateX(0); } to { transform: translateX(var(--pan)); } }
+/* Tall screens see a narrow strip, and the far-left strip is open water: start with the bridge tower in view. */
+@media (max-aspect-ratio: 4/5) { .hero-photo { animation-delay: -13s; } }
+#hero.paused .hero-photo { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .hero-photo { animation: none; } }
+/* Navy overlay that keeps the text readable over the photo. */
+#hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
   background:
     linear-gradient(180deg, rgba(6, 12, 34, .82) 0%, rgba(6, 12, 34, .62) 45%, rgba(6, 12, 34, .88) 100%),
-    radial-gradient(ellipse at 20% 15%, rgba(248, 34, 73, .22), transparent 55%),
-    var(--hero-photo) 38% center / cover no-repeat,
-    var(--navy);
+    radial-gradient(ellipse at 20% 15%, rgba(248, 34, 73, .22), transparent 55%);
 }
-@media (max-aspect-ratio: 4/5) { #hero { --hero-photo: url("../img/sf_golden_gate_portrait.jpg"); } }
 #hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .4; }
 .hero-credit {
   position: absolute; right: 14px; bottom: 10px; z-index: 1; font-size: 11px; color: rgba(255,255,255,.55);
