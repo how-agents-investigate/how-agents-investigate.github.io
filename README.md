@@ -27,7 +27,7 @@ Drop a square image (about 400×400) named as in `index.html`
 
 - [x] Remove the `DRAFT · not for distribution` banner
 - [ ] Each speaker has confirmed in writing that they can be listed (two-workshop rule)
-- [ ] OpenReview venue URL: hero button and the "Submission Site" paragraph (search for `TODO`)
+- [ ] OpenReview venue URL: the "Submission Site" paragraph under Call for Papers (search for `TODO`)
 - [x] Shared workshop contact email
 - [ ] Confirm dates after the Dec 14 meeting and the exact workshop day once ICLR assigns it
 
