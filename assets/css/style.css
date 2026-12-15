@@ -77,13 +77,17 @@ li { margin: .25em 0; }
 #hero {
   position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center;
   text-align: center; color: var(--white); overflow: hidden;
-  /* Golden Gate Bridge & San Francisco skyline (ICLR 2027 venue) under a navy overlay */
+  /* Golden Gate Bridge & San Francisco skyline (ICLR 2027 venue) under a navy overlay.
+     Two files: the full panorama, and for portrait screens only the slice they can ever show
+     (the 24%-wide band starting at 38% x (1 - 24%), which frames identically at the same 38% position). */
+  --hero-photo: url("../img/sf_golden_gate.jpg");
   background:
     linear-gradient(180deg, rgba(6, 12, 34, .82) 0%, rgba(6, 12, 34, .62) 45%, rgba(6, 12, 34, .88) 100%),
     radial-gradient(ellipse at 20% 15%, rgba(248, 34, 73, .22), transparent 55%),
-    url("../img/sf_golden_gate.jpg") 38% center / cover no-repeat,
+    var(--hero-photo) 38% center / cover no-repeat,
     var(--navy);
 }
+@media (max-aspect-ratio: 4/5) { #hero { --hero-photo: url("../img/sf_golden_gate_portrait.jpg"); } }
 #hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .4; }
 .hero-credit {
   position: absolute; right: 14px; bottom: 10px; z-index: 1; font-size: 11px; color: rgba(255,255,255,.55);
