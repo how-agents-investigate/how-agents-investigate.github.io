@@ -225,6 +225,10 @@ section.alt .callout { background: var(--white); }
   transform: scale(var(--zoom, 1)); transform-origin: var(--focus, center); transition: transform .4s;
 }
 .person:hover .avatar img { transform: scale(calc(var(--zoom, 1) * 1.05)); }
+/* "fit": for tight headshots that need to look smaller than cover allows. The whole photo height is fitted,
+   then --zoom (>= 1) zooms back in to taste. The gap beside the photo shows the img's own background,
+   so set that inline to match the photo's backdrop. */
+.avatar img.fit { object-fit: contain; object-position: center top; --focus: 50% 0%; }
 .person h3 { font-size: 18px; margin: 0 0 4px; }
 .person h3 a { color: var(--navy); }
 .person h3 a:hover { color: var(--accent); text-decoration: none; }

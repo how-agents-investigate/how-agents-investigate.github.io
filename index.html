@@ -33,7 +33,6 @@
         <li><a href="#topics">Topics</a></li>
         <li><a href="#cfp">Call for Papers</a></li>
         <li><a href="#shared-task">Shared Task</a></li>
-        <li><a href="#accepted-papers">Accepted Papers</a></li>
         <li><a href="#speakers">Speakers</a></li>
         <li><a href="#organizers">Organizers</a></li>
       </ul>
@@ -221,10 +220,10 @@
         <div class="prose reveal">
           <h3>Submission Tracks</h3>
           <div class="tracks">
-            <div class="track"><div class="len">4–8 pages</div><h4>Main Track</h4><p>Full papers using the ICLR workshop style, excluding references and appendix.</p></div>
-            <div class="track"><div class="len">Up to 4 pages</div><h4>Tiny / Short Track</h4><p>Late-breaking ideas, compact negative results, re-analyses, implementation notes, small theoretical results, and perspectives from outside the core ML conference community.</p></div>
-            <div class="track"><div class="len">2–4 pages</div><h4>Demo / Shared-Task Track</h4><p>System or analysis reports: benchmark instruments, leaderboards, replay tools, evaluation protocols, and analyses of shared-task results.</p></div>
-            <div class="track"><div class="len">2–4 pages</div><h4>Position Track</h4><p>Essays arguing for definitions, standards, risks, or methodological changes in agentic-reasoning evaluation.</p></div>
+            <div class="track"><div class="len">4–8 pages</div><h4>Main Track</h4><p>Full research papers on any workshop topic, formatted in the ICLR workshop style. The page limit excludes references and appendix.</p></div>
+            <div class="track"><div class="len">Up to 4 pages</div><h4>Tiny / Short Track</h4><p>Late-breaking ideas, negative results, re-analyses, implementation notes, small theoretical results, and perspectives from outside core ML.</p></div>
+            <div class="track"><div class="len">2–4 pages</div><h4>Demo / Shared-Task Track</h4><p>System or analysis reports: leaderboards, benchmark instruments, replay tools, evaluation protocols, and analyses of shared-task results.</p></div>
+            <div class="track"><div class="len">2–4 pages</div><h4>Position Track</h4><p>Essays that argue for definitions, standards, or methodological changes in agentic-reasoning evaluation, or that draw attention to its risks.</p></div>
           </div>
 
           <h3>Submission Site</h3>
@@ -254,8 +253,7 @@
           <p>Accepted papers are presented as posters, and six papers will be selected for contributed oral talks. Authors who cannot attend in person may present through a co-author or designated proxy, a short prerecorded video, or a poster hosted on this website, subject to ICLR policy.</p>
 
           <h3>Contact</h3>
-          <!-- TODO: replace with the shared workshop inbox once it is created. -->
-          <p>Questions? Email the organizers at <span class="tbd">workshop email TBA</span>.</p>
+          <p>Questions? Email the organizers at <a href="mailto:iclr27-hai@googlegroups.com">iclr27-hai@googlegroups.com</a>.</p>
         </div>
       </div>
     </section>
@@ -311,22 +309,28 @@
       </div>
     </section>
 
-    <!-- ======= Accepted Papers ======= -->
+    <!-- ======= Accepted Papers (hidden until there are papers to list) =======
+         To bring it back: uncomment the section below, add
+           <li><a href="#accepted-papers">Accepted Papers</a></li>
+         to the nav menu after "Shared Task", and swap the "alt" class on the three sections that follow
+         (Speakers, Organizers, Program Committee) so the backgrounds keep alternating.
+
     <section id="accepted-papers">
       <div class="container">
         <div class="section-header reveal">
           <h2>Accepted Papers</h2>
         </div>
         <div class="callout reveal" style="text-align:center">
-          <p>Accepted papers will be listed here after author notification on <strong>February 26, 2027</strong>.</p>
+          <p>Accepted papers will be listed here.</p>
         </div>
       </div>
     </section>
+    -->
 
     <!-- ======= Speakers =======
          Photos: put a square image at assets/img/speakers/<file>.jpg (any size; ~400x400 is ideal).
          Until a photo exists, the card shows the person's initials. -->
-    <section id="speakers" class="alt">
+    <section id="speakers">
       <div class="container">
         <div class="section-header reveal">
           <h2>Invited Speakers &amp; Panelists</h2>
@@ -383,7 +387,7 @@
     </section>
 
     <!-- ======= Organizers ======= -->
-    <section id="organizers">
+    <section id="organizers" class="alt">
       <div class="container">
         <div class="section-header reveal">
           <h2>Organizers</h2>
@@ -411,12 +415,12 @@
             <p>Georgia Institute of Technology</p>
           </div>
           <div class="person reveal">
-            <div class="avatar" data-initials="AO"><img src="assets/img/organizers/alice_oh.jpg" alt="Alice Oh" loading="lazy" onerror="this.remove()"></div>
+            <div class="avatar" data-initials="AO"><img class="fit" src="assets/img/organizers/alice_oh.jpg" alt="Alice Oh" loading="lazy" onerror="this.remove()" style="--zoom: 1.18; background: linear-gradient(#f2f2f4 20%, #eeeff1 37%, #ebedee 50%, #e6e8ea 63%, #e4e6e8 70%) left / 50% 100% no-repeat, linear-gradient(#e5e5e5 20%, #e1e3e2 43%) right / 50% 100% no-repeat"></div>
             <h3><a href="https://aliceoh9.github.io/" target="_blank" rel="noopener">Alice Oh</a></h3>
             <p>KAIST</p>
           </div>
           <div class="person reveal">
-            <div class="avatar" data-initials="BA"><img src="assets/img/organizers/bo_an.jpg" alt="Bo An" loading="lazy" onerror="this.remove()" style="object-fit: contain; object-position: center top; padding-top: 2.7%; background: #fff; --zoom: 1.11; --focus: 50% 0%"></div>
+            <div class="avatar" data-initials="BA"><img class="fit" src="assets/img/organizers/bo_an.jpg" alt="Bo An" loading="lazy" onerror="this.remove()" style="--zoom: 1.11; padding-top: 2.7%; background: #fff"></div>
             <h3><a href="https://personal.ntu.edu.sg/boan/" target="_blank" rel="noopener">Bo An</a></h3>
             <p>Nanyang Technological University</p>
           </div>
@@ -435,7 +439,7 @@
     </section>
 
     <!-- ======= Program Committee ======= -->
-    <section id="program-committee" class="alt">
+    <section id="program-committee">
       <div class="container">
         <div class="section-header reveal">
           <h2>Program Committee</h2>
