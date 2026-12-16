@@ -219,11 +219,13 @@ section.alt .callout { background: var(--white); }
 /* Flex rows so incomplete last rows are centered (9 speakers -> 5+4, 8 organizers -> 4+4) */
 .people { display: flex; flex-wrap: wrap; justify-content: center; gap: 34px 28px; }
 .people .person { flex: 0 1 196px; }
-.people.small { max-width: 1000px; margin: 0 auto; gap: 34px 40px; }
-.people.small .person { flex-basis: 210px; }
-/* Two per row on phones: the column gap must be 28px for 2 x (50% - 14px) to fit */
-@media (max-width: 520px) {
-  .people.small { gap: 34px 28px; }
+/* Organizers: 236px cards keep every affiliation within two lines (the longest line,
+   "Nanyang Technological University /", is 229px wide). Four per row: 4 x 236 + 3 x 28 = 1028px. */
+.people.small { max-width: 1040px; margin: 0 auto; }
+.people.small .person { flex-basis: 236px; }
+/* Two per row on phones: 2 x (50% - 14px) plus the 28px column gap fills the row exactly.
+   540px is where two 236px cards stop fitting side by side. */
+@media (max-width: 540px) {
   .people .person, .people.small .person { flex-basis: calc(50% - 14px); }
 }
 .person { text-align: center; }
