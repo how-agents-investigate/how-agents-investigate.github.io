@@ -202,7 +202,22 @@ section.alt .callout { background: var(--white); }
 
 /* CFP tracks */
 .tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 20px 0 10px; }
-.track { border: 1px solid var(--rule); border-radius: var(--radius); padding: 20px; background: var(--white); }
+/* Each card is a link to the OpenReview submission site. */
+.track {
+  position: relative; display: block; border: 1px solid var(--rule); border-radius: var(--radius); padding: 20px;
+  background: var(--white); color: inherit; transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.track:hover, .track:focus-visible {
+  border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-2px); color: inherit; text-decoration: none;
+}
+/* Corner arrow marking the card as an external link; a mask, so it can change colour on hover. */
+.track::after {
+  content: ""; position: absolute; top: 20px; right: 20px; width: 14px; height: 14px; background: #b4b8c5;
+  -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; transition: background .2s;
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12 12 4M6 4h6v6'/%3E%3C/svg%3E");
+}
+.track:hover::after, .track:focus-visible::after { background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .track { transition: none; } .track:hover, .track:focus-visible { transform: none; } }
 .track .len { font: 700 13px "Raleway", sans-serif; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-dark); }
 .track h4 { font-size: 17px; margin: 6px 0 8px; }
 .track p { font-size: 14px; color: var(--muted); margin: 0; }
